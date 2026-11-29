@@ -1,6 +1,10 @@
 [
+{"id": 3587, "category": "other", "kind": "community", "phase": null, "name": null, "source": "model", "confidence": 0.998, "flag": null, "units": []},
+{"id": 3582, "category": "event", "kind": "story", "phase": "announced", "name": null, "source": "model", "confidence": 0.995, "flag": null, "units": [{"role": "event", "kind": null}]},
 {"id": 3579, "category": "other", "kind": "update", "phase": null, "name": null, "source": "model", "confidence": 1.0, "flag": null, "units": []},
+{"id": 3572, "category": "event", "kind": "masters_challenge", "phase": "announced", "name": null, "source": "model", "confidence": 0.991, "flag": null, "units": [{"role": "event", "kind": null}]},
 {"id": 3571, "category": "other", "kind": "issue", "phase": null, "name": null, "source": "model", "confidence": 0.997, "flag": null, "units": []},
+{"id": 3566, "category": "banner", "kind": null, "phase": "announced", "name": null, "source": "model", "confidence": 1.0, "flag": null, "units": []},
 {"id": 3560, "category": "banner", "kind": null, "phase": "announced", "name": null, "source": "model", "confidence": 0.995, "flag": null, "units": []},
 {"id": 3558, "category": "other", "kind": "update", "phase": null, "name": null, "source": "model", "confidence": 1.0, "flag": null, "units": []},
 {"id": 3557, "category": "other", "kind": "update", "phase": null, "name": null, "source": "model", "confidence": 1.0, "flag": null, "units": []},
