@@ -138,6 +138,10 @@
 "20053": {"title_en":"[Stop, Prez!]","release_gl":{"date":"2026-09-24","status":"gametora"}},
 "20054": {"title_en":"[Mighty Fotografia]","release_gl":{"date":"2026-10-14","status":"news"},"news_url":"https://umamusume.com/news/1103/"},
 "20055": {"title_en":"[A Clip to Keep Your Heart Warm]","release_gl":{"date":"2026-11-05","status":"news"},"news_url":"https://umamusume.com/news/1146/"},
+"20056": {"title_en":"[Dead End: Blocking the Path]","release_gl":{"date":"2026-12-01","status":"news"},"news_url":"https://umamusume.com/news/1191/"},
+"20057": {"title_en":"[Gentle and Sleek]","release_gl":{"date":"2026-12-01","status":"news"},"news_url":"https://umamusume.com/news/1191/"},
+"20058": {"title_en":"[Your Laugh After School]","release_gl":{"date":"2026-12-01","status":"news"},"news_url":"https://umamusume.com/news/1191/"},
+"20059": {"title_en":"[Ah, Wonderful Saccharinity]","release_gl":{"date":"2026-12-01","status":"news"},"news_url":"https://umamusume.com/news/1191/"},
 "30001": {"title_en":"[The Brightest Star in Japan!]","release_gl":{"date":"2025-06-26","status":"gametora"}},
 "30002": {"title_en":"[Beyond This Shining Moment]","release_gl":{"date":"2025-06-26","status":"gametora"}},
 "30003": {"title_en":"[Dream Big!]","release_gl":{"date":"2025-06-26","status":"gametora"}},
@@ -260,6 +264,7 @@
 "30130": {"title_en":"[To You]","release_gl":{"date":"2026-11-05","status":"news"},"news_url":"https://umamusume.com/news/1146/"},
 "30131": {"title_en":"[Marvelous☆Chocolate Show]","release_gl":{"date":"2026-11-09","status":"news"},"news_url":"https://umamusume.com/news/1165/"},
 "30132": {"title_en":"[Transform! Garçon Form!]","release_gl":{"date":"2026-11-09","status":"news"},"news_url":"https://umamusume.com/news/1165/"},
+"30134": {"title_en":"[Radiant]","release_gl":{"date":"2026-12-01","status":"news"},"news_url":"https://umamusume.com/news/1191/"},
 "30145": {"title_en":"[Welcome to Umayuru]","release_gl":{"date":"2026-08-26","status":"gametora"}},
 "30146": {"title_en":"[Run Forth! Dash On! Ever Forward!]","release_gl":{"date":"2026-09-07","status":"gametora"}}
 }
