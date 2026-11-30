@@ -367,6 +367,8 @@
 "3504:qzpupx": {"model":"nvidia/nemotron-3.5-super-vl:free","at":"2026-10-29T21:24:27.997Z","versions":{"dates":1},"answer":{"start":"2026-10-26 15:00","end":null}},
 "3509-5:1kqpfjj": {"model":"nvidia/nemotron-3.5-super-vl:free","at":"2026-10-29T21:24:31.400Z","versions":{"name":1},"answer":{"name":"新育成シナリオ公開記念 4回限定 ジュエル 1500個"}},
 "3509-7:1kq40qe": {"model":"nvidia/nemotron-3.5-super-vl:free","at":"2026-10-29T21:24:34.974Z","versions":{"name":1},"answer":{"name":"新育成シナリオ公開記念 5回限定 サポートカード交換チケットパック"}},
+"3563-3:mmw796": {"model":"nvidia/nemotron-3.5-super-vl:free","at":"2026-11-30T23:44:41.622Z","versions":{"dates":1},"answer":{"start":"2026-11-30 12:00","end":"2026-12-11 11:59"}},
+"3570-1:m1bly": {"model":"nvidia/nemotron-3.5-super-vl:free","at":"2026-11-30T23:44:38.174Z","versions":{"name":1},"answer":{"name":null}},
 "383:6ma5v2": {"model":"gemma4:26b","at":"2026-10-11T23:00:58.542Z","versions":{"dates":1},"answer":{"start":"2021-08-28 19:30","end":null}},
 "399:fa54ch": {"model":"gemma4:26b","at":"2026-10-11T23:00:50.632Z","versions":{"dates":1},"answer":{"start":null,"end":null}},
 "400:1ov8nbh": {"model":"gemma4:26b","at":"2026-10-11T23:00:28.037Z","versions":{"dates":1},"answer":{"start":"2021-09-03 19:51","end":null}},
