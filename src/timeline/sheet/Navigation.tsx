@@ -117,7 +117,7 @@ export function Merges({ entry, format }: Pick<NavigationProps, 'entry' | 'forma
           <li key={String(merged.jp)}>
             <a className={styles.part} href={timelineUrl('jp', merged.jp)}>
               <span className={styles.dot} data-tone={merged.tone} aria-hidden="true" />
-              {barLabel({ main: merged.main, name: null, kind: 'cards', group: 'cards' })}
+              {barLabel({ main: merged.main, name: null, kind: entry.kind, group: entry.group })}
             </a>
             <small>{dateRange(merged, format.short)}</small>
           </li>

@@ -173,13 +173,13 @@ function bannerEntry(
       },
     ].filter((r): r is Relation => Boolean(r)),
     merges: (banner.merges ?? []).map((m): Merged => {
-      const main = banner.featured.find((f) => f.id === m.cards[0]);
+      const main = banner.featured.find((f) => f.id === m.items[0]);
       return {
         jp: m.id,
         start: m.start,
         end: m.end,
-        main: main ? { name: main.name, others: m.cards.length - 1 } : null,
-        tone: `type-${main?.type ?? 'none'}`,
+        main: main ? { name: main.name, others: m.items.length - 1 } : null,
+        tone: group === 'cards' ? `type-${main?.type ?? 'none'}` : 'kind-characters',
       };
     }),
     parent: null,

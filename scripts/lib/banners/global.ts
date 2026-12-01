@@ -11,6 +11,7 @@ import type { Banner, BannerFile, BannerId, BannerItem } from '../../../shared/s
 import type { CardsFile, GlobalCardsFile } from '../../../shared/schemas/card.ts';
 import { type Rarity, dated, toGametoraType } from '../../../shared/schemas/common.ts';
 import { RARITY_CODES } from '../../../shared/joinCards.ts';
+import type { GametoraTrainee } from '../../../shared/schemas/gametora.ts';
 import {
   BANNER_KINDS,
   type Kind,
@@ -65,8 +66,9 @@ const rarityOf = (entry: Featured): number => ('stars' in entry ? entry.stars : 
 
 // The support cards a post lists beyond its JP banner's (Global runs several JP banners as one scout): our cards by
 // English title and rarity (a group card's name is Global's own: "Progenitors and Guides", GameTora's "Ancestors &
-// Guides"), by name too when two share them. R cards as `from_news`, as JP's posts list them.
-function extraCards(entries: Featured[], cardData: CardsFile) {
+// Guides"), by name too when two share them. R cards as `from_news`, as JP's posts list them. `merged`: the other JP
+// banners their SR / SSR cards debuted on.
+function extraCards(entries: Featured[], jpBanner: Banner, jpCards: Banner[], cardData: CardsFile) {
   const found = entries.map((entry) => {
     const rarity = rarityOf(entry);
     const same = Object.values(cardData).filter(
@@ -76,7 +78,9 @@ function extraCards(entries: Featured[], cardData: CardsFile) {
       same.length > 1 ? same.find((c) => cardKey(c.title.en, c.name.en) === cardKey(entry.title, entry.name)) : same[0];
     return { entry, card, rarity };
   });
+  const ids = new Set(found.flatMap(({ card, rarity }) => (card && rarity > RARITY_CODES.R ? [card.id] : [])));
   return {
+    merged: jpCards.filter((b) => b.id !== jpBanner.id && b.featured.some((f) => f.new && ids.has(f.id ?? -1))),
     items: found.flatMap(({ entry, card, rarity }): BannerItem[] =>
       card
         ? [
@@ -98,10 +102,27 @@ function extraCards(entries: Featured[], cardData: CardsFile) {
   };
 }
 
-// The other JP banners a merged one runs: those its extra SR / SSR cards debuted on.
-function mergedBanners(id: number, extra: BannerItem[], jpCards: Banner[]): Banner[] {
-  const ids = new Set(extra.filter((i) => i.rarity > RARITY_CODES.R).map((i) => i.id));
-  return jpCards.filter((b) => b.id !== id && b.featured.some((f) => f.new && ids.has(f.id)));
+// The trainees a post lists beyond its JP banner's, and the JP banners they come from: the outfit of the character it
+// names (English name: `names`) with its stars that debuted on JP's earliest trainee banner from this one's start on.
+// Not by title: Global's title for an outfit it hasn't run yet is known nowhere (GameTora's are its own translations).
+function extraTrainees(entries: Featured[], jpBanner: Banner, jpTrainees: Banner[], names: NameMap) {
+  const later = jpTrainees
+    .filter((b) => b.id !== jpBanner.id && b.start.date >= jpBanner.start.date)
+    .toSorted((x, y) => x.start.date.localeCompare(y.start.date));
+  const found = entries.map((entry) => {
+    const chars = new Set([...names].filter(([, name]) => norm(name) === norm(entry.name)).map(([char]) => char));
+    const debut = (f: BannerItem) => f.new && chars.has(f.char_id) && f.rarity === rarityOf(entry);
+    const from = later.find((b) => b.featured.some(debut));
+    const item = from?.featured.find(debut);
+    return { entry, from, item };
+  });
+  return {
+    items: found.flatMap(({ entry, item }): BannerItem[] =>
+      item ? [{ ...item, name: entry.name, title: `[${entry.title}]`, rate: null, new: true }] : []
+    ),
+    merged: [...new Set(found.flatMap(({ from }) => (from ? [from] : [])))],
+    unresolved: found.filter((f) => !f.item).map(({ entry }) => `[${entry.title}] ${entry.name}`),
+  };
 }
 
 // A news banner made from JP's banner with the same id, or the reason it can't be.
@@ -120,7 +141,9 @@ function makeFromNews(
   if (a.type && a.type !== type)
     return { id, post: post.url, reason: `the post lists it as a ${a.type} banner, JP as a ${type} one` };
   const { pairs, left } = pairEnglish(jpBanner.featured, a.featured, names);
-  const extra = kind === 'cards' ? extraCards(left, cardData) : { items: [], unresolved: [] };
+  const ofKind = [...jpBanners.values()].filter((b) => b.kind === kind).map((b) => b.banner);
+  const extra =
+    kind === 'cards' ? extraCards(left, jpBanner, ofKind, cardData) : extraTrainees(left, jpBanner, ofKind, names);
   // In the post's order (by rarity, as Global lists them); an item the post doesn't name last.
   const order = (item: BannerItem) => {
     const i = a.featured.findIndex((e) => `[${e.title}]` === item.title && e.name === item.name);
@@ -134,8 +157,7 @@ function makeFromNews(
     })),
     ...extra.items,
   ].toSorted((x, y) => order(x) - order(y));
-  const jpCards = [...jpBanners.values()].filter((b) => b.kind === 'cards').map((b) => b.banner);
-  const merged = mergedBanners(id, extra.items, jpCards);
+  const merged = extra.merged;
   const lengthMs = Date.parse(jpBanner.end?.date ?? '') - Date.parse(jpBanner.start.date);
   const image = a.image ?? jpBanner.image;
   const banner: Banner = {
@@ -152,8 +174,8 @@ function makeFromNews(
     ...(merged.length && {
       merges: [jpBanner, ...merged].map((b) => {
         const main = pickMain(b.featured);
-        const cards = [main, ...b.featured.filter((f) => f !== main)].flatMap((f) => (f?.id != null ? [f.id] : []));
-        return { id: b.id, start: b.start.date, end: b.end?.date ?? null, cards };
+        const items = [main, ...b.featured.filter((f) => f !== main)].flatMap((f) => (f?.id != null ? [f.id] : []));
+        return { id: b.id, start: b.start.date, end: b.end?.date ?? null, items };
       }),
     }),
   };
@@ -263,9 +285,10 @@ export function applyNews({
 }
 
 // char_id → English name, from our cards (generated/cards.json; group cards are named after the group)
-// and Global's banners.
-export function englishNames(global: BannerFile, cards: CardsFile): NameMap {
+// and Global's banners; GameTora's trainee list for a character with neither yet (`trainees`, its `name_en`).
+export function englishNames(global: BannerFile, cards: CardsFile, trainees: GametoraTrainee[] = []): NameMap {
   const names: NameMap = new Map();
+  for (const t of trainees) if (t.name_en) names.set(t.char_id, t.name_en);
   for (const card of Object.values(cards)) {
     if (card.charId && card.name.en && card.type !== 'group') names.set(card.charId, card.name.en);
   }

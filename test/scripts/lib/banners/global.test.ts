@@ -260,10 +260,75 @@ describe('a post running two JP banners as one scout', () => {
       [10100, 'Alpha', '[Tracen Academy]', true],
     ]);
     expect(banner.merges).toEqual([
-      { id: 30140, start: '2023-01-01T03:00:00.000Z', end: '2023-01-10T02:59:59.000Z', cards: [30200] },
-      { id: 30141, start: '2023-01-10T03:00:00.000Z', end: '2023-01-20T02:59:59.000Z', cards: [30201] },
+      { id: 30140, start: '2023-01-01T03:00:00.000Z', end: '2023-01-10T02:59:59.000Z', items: [30200] },
+      { id: 30141, start: '2023-01-10T03:00:00.000Z', end: '2023-01-20T02:59:59.000Z', items: [30201] },
     ]);
     expect(Object.keys(r.cards)).toEqual(expect.arrayContaining(['10100', '30200', '30201']));
+    expect(r.banners[0].unmatched).toEqual([]);
+  });
+});
+
+describe('a post running two JP trainee banners as one scout', () => {
+  // JP's 30142 and 30144 (a week later); the post for 30142 lists 30144's debut too. "Beta" has no card: their English
+  // name is GameTora's.
+  const jp = fixture<BannerFile>({
+    characters: [
+      {
+        id: 30142,
+        start: at('2023-02-01T03:00:00.000Z', 'gametora'),
+        end: at('2023-02-10T02:59:59.000Z', 'gametora'),
+        featured: [item(100201, 1002, 'JP甲', '[JP outfit one]', 3)],
+      },
+      {
+        id: 30144,
+        start: at('2023-02-08T03:00:00.000Z', 'gametora'),
+        end: at('2023-02-20T02:59:59.000Z', 'gametora'),
+        featured: [item(100301, 1003, 'JP乙', '[JP outfit two]', 3)],
+      },
+      // the same character's older outfit: not the one the post means
+      {
+        id: 30100,
+        start: at('2022-06-01T03:00:00.000Z', 'gametora'),
+        end: at('2022-06-10T02:59:59.000Z', 'gametora'),
+        featured: [item(100302, 1003, 'JP乙', '[JP old outfit]', 3)],
+      },
+    ],
+    cards: [],
+  });
+  const names = englishNames(SEEDED, fixture<CardsFile>({}), [
+    { id: 100201, char_id: 1002, name: 'JP甲', name_en: 'Alpha', title: '[JP outfit one]' },
+    { id: 100301, char_id: 1003, name: 'JP乙', name_en: 'Beta', title: '[JP outfit two]' },
+  ]);
+  const merged = post(1101, '2026-12-01T22:00:00Z', '2026-12-01T22:00:00.000Z', {
+    banners: [
+      {
+        gachaId: 30142,
+        type: 'character',
+        start: '2026-12-01T22:00:00.000Z',
+        end: '2026-12-25T21:59:00.000Z',
+        image: 'official-30142.png',
+        featured: [
+          { stars: 3, title: 'First Light', name: 'Alpha' },
+          { stars: 3, title: 'Second Wind', name: 'Beta' },
+        ],
+      },
+    ],
+  });
+  const r = applyNews({ posts: [merged], global: SEEDED, cards: CARDS, jp, names, cardData: fixture<CardsFile>({}) });
+  const banner = present(
+    r.global.characters.find((b) => b.id === 30142),
+    'banner'
+  );
+
+  it("takes the named character's outfit that debuted on a later JP banner, and names that banner", () => {
+    expect(banner.featured.map((i) => [i.id, i.name, i.title])).toEqual([
+      [100201, 'Alpha', '[First Light]'],
+      [100301, 'Beta', '[Second Wind]'],
+    ]);
+    expect(banner.merges?.map((m) => [m.id, m.items])).toEqual([
+      [30142, [100201]],
+      [30144, [100301]],
+    ]);
     expect(r.banners[0].unmatched).toEqual([]);
   });
 });

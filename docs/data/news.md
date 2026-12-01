@@ -71,9 +71,12 @@
   2026-12 = JP's 30151 + 30155). The post's support cards JP's banner lacks are added from our card data, by English
   title and rarity (a group card's name is Global's own: "Progenitors and Guides" vs GameTora's "Ancestors & Guides"),
   R cards as `from_news`; the JP banners their SR / SSR cards debuted on go in `merges` (own id first, JP's dates).
+  Trainees the same way (none merged yet): the named character's outfit with those stars that debuted on JP's
+  earliest trainee banner from this one's start on, by English name (ours, else GameTora's `name_en` in
+  `raw/gametora_trainees.json`), not title (Global's title for an outfit it hasn't run is known nowhere).
   The predictor skips those JP banners, and their cards count as released at the merged banner's own JP date
   (`ml/data.py` `merged_days()`), so a merge doesn't pull every prediction forward. Each `merges` entry keeps its JP
-  banner's cards (main first): the Timeline sheet lists them under "JP banners in this scout" above the links, labelled
+  banner's `items` (ids, main first): the Timeline sheet lists them under "JP banners in this scout" above the links, labelled
   like their bars, each a link to it on JP; on JP, a merged-in banner's "See on Global" opens the merged one.
 
 - **One parser, two languages** (`scripts/lib/news/lang/`): the news parsers (news/categorize, banners/posts,

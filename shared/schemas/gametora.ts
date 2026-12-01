@@ -18,11 +18,13 @@ export const GametoraCardSchema = z.strictObject({
 export type GametoraCard = z.infer<typeof GametoraCardSchema>;
 export const GametoraCardsFileSchema = z.array(GametoraCardSchema);
 
-// raw/gametora_trainees.json: trainee outfits (Japanese names), for debuting trainees' ids.
+// raw/gametora_trainees.json: trainee outfits (Japanese names), for debuting trainees' ids; `name_en`: the
+// character's English name (Global's merged trainee banners; absent from a file scraped before it was kept).
 export const GametoraTraineeSchema = z.strictObject({
   id: z.int(),
   char_id: z.int(),
   name: z.string(),
+  name_en: z.string().nullable().optional(),
   title: z.string(),
 });
 export type GametoraTrainee = z.infer<typeof GametoraTraineeSchema>;
