@@ -337,3 +337,30 @@ describe('a post running two JP trainee banners as one scout', () => {
     expect(r.banners[0].unmatched).toEqual([]);
   });
 });
+
+describe("a seeded banner's post listing R cards", () => {
+  const cardData = fixture<CardsFile>({
+    10100: {
+      id: 10100,
+      charId: 1015,
+      rarity: 'R',
+      type: 'speed',
+      name: { en: 'Opera' },
+      title: { en: '[Tracen Academy]' },
+    },
+  });
+  const seededToo = { ...SEEDED, cards: [{ ...SEEDED.cards[0], id: 30135 }] };
+  const withR = post(1089, '2026-10-07T22:00:00Z', '2026-10-07T22:00:00.000Z');
+  withR.banners[1].featured.push({ rarity: 'R', title: 'Tracen Academy', name: 'Opera' });
+  const run = (global: BannerFile) =>
+    applyNews({ posts: [withR], global, cards: CARDS, jp: JP, names: englishNames(global, cardData), cardData });
+  const r = run(seededToo);
+
+  it('adds them to its items (from_news), keeping the rest, and again over its own output the same', () => {
+    expect(r.global.cards[0].featured.map((i) => [i.id, i.from_news])).toEqual([
+      [30072, undefined],
+      [10100, true],
+    ]);
+    expect(run(r.global).global).toEqual(r.global);
+  });
+});

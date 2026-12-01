@@ -63,7 +63,8 @@
   end the post doesn't give: JP's length, `predicted`). Its cards
   not yet out get `release_gl` = its start's UTC date (+ `news_url`). `applyNews` rebuilds every news-made entry
   (start status `news`) from all posts (idempotent; a later post about a banner wins); a seeded one keeps its dates and items
-  and gets the post that shows it (`news_url`) and its official art (`news_image`), as JP's GameTora banners do
+  and gets the post that shows it (`news_url`), its official art (`news_image`) and the R cards it lists (`from_news`,
+  stripped before each rebuild: GameTora's banners leave them out, 41 R cards on 2026-12-01), as JP's GameTora banners do
   (132 of 134 on 2026-10-13). Predicted banners keep JP's post as `news_url` (the sheet: "Read JP's announcement"). Verified: from the
   news alone it rebuilt 30134/30135 identical to GameTora's. A banner whose id JP lacks, or whose type (from the post)
   isn't JP's, is skipped (listed in the summary); so are paid scouts.

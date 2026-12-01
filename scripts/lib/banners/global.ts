@@ -60,7 +60,11 @@ function pairEnglish(items: BannerItem[], entries: Featured[], names: NameMap) {
 }
 
 // Seeded banners, without what an earlier run took from the posts (taken again below).
-const seeded = (list: Banner[]): Banner[] => list.filter((b) => b.start.status !== 'news').map(withoutNews);
+// (the R cards its post adds too: `from_news`)
+const seeded = (list: Banner[]): Banner[] =>
+  list
+    .filter((b) => b.start.status !== 'news')
+    .map((b) => ({ ...withoutNews(b), featured: b.featured.filter((f) => !f.from_news) }));
 
 const rarityOf = (entry: Featured): number => ('stars' in entry ? entry.stars : RARITY_CODES[entry.rarity as Rarity]);
 
@@ -263,11 +267,19 @@ export function applyNews({
     (b): Announced | null => (b.start ? { ...b, start: b.start } : null)
   );
   for (const [id, { post, b: announced }] of newest) {
-    // A seeded banner the news shows: its post and official art; its dates and items stay.
+    // A seeded banner the news shows: its post and official art; its dates and items stay, and the R cards the post
+    // lists are added (GameTora's banners leave them out; `from_news`, as on JP's).
     const seededBanner = seededById.get(id);
     if (seededBanner) {
       seededBanner.news_url = post.url;
       if (announced.image) seededBanner.news_image = announced.image;
+      if (kinds.cards.includes(seededBanner)) {
+        const day = seededBanner.start.date.slice(0, 10);
+        const rs = announced.featured.filter((e) => rarityOf(e) === RARITY_CODES.R);
+        for (const item of extraCards(rs, seededBanner, [], cardData).items)
+          if (!seededBanner.featured.some((f) => f.id === item.id))
+            seededBanner.featured.push({ ...item, new: (cards[String(item.id)]?.release_gl.date ?? day) >= day });
+      }
       continue;
     }
     const result = makeFromNews(id, post, announced, jpBanners, names, cardData);
