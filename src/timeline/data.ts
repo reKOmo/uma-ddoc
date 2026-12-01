@@ -127,6 +127,9 @@ const COUNTERPARTS: Record<Server, Counterparts> = {
     const globalIds = bannerIds(global, predicted);
     const map = new Map<string, string>();
     for (const id of bannerIds(banners)) if (globalIds.has(id)) map.set(id, id);
+    // a JP banner Global runs as part of another one (`merges`)
+    for (const b of [...global.characters, ...global.cards])
+      for (const m of b.merges ?? []) if (String(m.id) !== String(b.id)) map.set(String(m.id), String(b.id));
     for (const event of predictedEvents?.events ?? []) map.set(event.jp_id, event.id);
     for (const pair of pairs) map.set(pair.jp, pair.gl); // Global's own event over a prediction of it
     return map;

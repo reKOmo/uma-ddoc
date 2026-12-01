@@ -63,10 +63,25 @@
   end the post doesn't give: JP's length, `predicted`). Its cards
   not yet out get `release_gl` = its start's UTC date (+ `news_url`). `applyNews` rebuilds every news-made entry
   (start status `news`) from all posts (idempotent; a later post about a banner wins); a seeded one keeps its dates and items
-  and gets the post that shows it (`news_url`) and its official art (`news_image`), as JP's GameTora banners do
+  and gets the post that shows it (`news_url`), its official art (`news_image`) and the R cards it lists (`from_news`,
+  stripped before each rebuild: GameTora's banners leave them out, 41 R cards on 2026-12-01), as JP's GameTora banners do
   (132 of 134 on 2026-10-13). Predicted banners keep JP's post as `news_url` (the sheet: "Read JP's announcement"). Verified: from the
   news alone it rebuilt 30134/30135 identical to GameTora's. A banner whose id JP lacks, or whose type (from the post)
   isn't JP's, is skipped (listed in the summary); so are paid scouts.
+- **Merged banners**: Global sometimes runs several JP banners as one scout under the first one's id (Global's 30151,
+  2026-12 = JP's 30151 + 30155). The post's support cards JP's banner lacks are added from our card data, by English
+  title and rarity (a group card's name is Global's own: "Progenitors and Guides" vs GameTora's "Ancestors & Guides"),
+  R cards as `from_news`; the JP banners their SR / SSR cards debuted on go in `merges` (own id first, JP's dates).
+  Trainees the same way (none merged yet): the named character's outfit with those stars that debuted on JP's
+  earliest trainee banner from this one's start on, by English name (ours, else GameTora's `name_en` in
+  `raw/gametora_trainees.json`), not title (Global's title for an outfit it hasn't run is known nowhere).
+  The predictor skips those JP banners, and their cards count as released at the merged banner's own JP date
+  (`ml/data.py` `merged_days()`), so a merge doesn't pull every prediction forward. Its end is a known date instead
+  (`ml/adjust.py` `merged_end_dates()`: JP's 30155 ended Mar 29 → Global's 30151 Dec 25), so the next banner follows it
+  with no gap; a start on a known date isn't moved off a Friday / Saturday and has no range ("lined up with a date
+  Global has already announced"). Each `merges` entry keeps its JP
+  banner's `items` (ids, main first): the Timeline sheet lists them under "JP banners in this scout" above the links, labelled
+  like their bars, each a link to it on JP; on JP, a merged-in banner's "See on Global" opens the merged one.
 
 - **One parser, two languages** (`scripts/lib/news/lang/`): the news parsers (news/categorize, banners/posts,
   events/blocks, events/rewards, events/) are shared and take a lexicon `lang` (English by default): every pattern they

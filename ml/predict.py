@@ -84,7 +84,7 @@ def main():
     upcoming = cards[cards['status'] == 'upcoming'].copy()
     predicted, width = predict(upcoming['jp'].to_numpy(float))
     width = np.where(upcoming['jp'].isin(known_jp), 0, width)  # on a known date: no range
-    predicted = snap_weekday(predicted)
+    predicted = snap_weekday(predicted, keep=upcoming['jp'].isin(known_jp).to_numpy())
     upcoming['predicted_gl'], upcoming['lo'], upcoming['hi'] = predicted, predicted - width, predicted + width
 
     result = {
@@ -105,7 +105,7 @@ def main():
         },
     }
     OUTPUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n')
-    banners = predict_banners(predict, model.anchor[0], result['fitted_at'])
+    banners = predict_banners(predict, model.anchor[0], result['fitted_at'], known_jp)
     scenarios = predict_scenarios(predict)
     events = predict_events(predict, model.anchor[0], known, pairs, result['fitted_at'])
     filled = write_fills(pairs)

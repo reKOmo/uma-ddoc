@@ -42,6 +42,11 @@ export const BannerSchema = z.strictObject({
   rerunOf: z.int().optional(),
   // (end null: an open-ended re-run)
   rerun: z.strictObject({ id: BannerIdSchema, start: DatedMoment, end: DatedMoment.nullable() }).optional(),
+  // Global: the JP banners it runs as one scout (its own id first, with JP's dates and its items, main first), when
+  // its post lists another JP banner's cards or trainees too (Global's 30151 = JP's 30151 + 30155). The others are never predicted.
+  merges: z
+    .array(z.strictObject({ id: BannerIdSchema, start: Moment, end: Moment.nullable(), items: z.array(z.int()) }))
+    .optional(),
   // Free pulls the news' free scout campaigns give on it (scripts/lib/events/freeScouts.ts' withFreePulls(); a predicted
   // Global banner keeps its JP banner's: what JP gave).
   free_pulls: z.int().min(1).optional(),

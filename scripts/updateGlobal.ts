@@ -23,7 +23,8 @@ import {
   writeGlobalCards,
 } from './lib/banners/global.ts';
 import { applyScenarioNews, fillColors, readScenarios, writeScenarios } from './lib/scenarios.ts';
-import { readJpBanners, regularBanners } from './lib/banners/jp.ts';
+import { GAMETORA_TRAINEES_FILE, readJpBanners, regularBanners } from './lib/banners/jp.ts';
+import type { GametoraTrainee } from '../shared/schemas/gametora.ts';
 import { buildEvents } from './lib/events/build.ts';
 import { readAnswers, readCmTable, readEvents, writeEvents } from './lib/events/files.ts';
 import { readCategories, refreshCategories, unsureLines } from './lib/news/categories.ts';
@@ -59,7 +60,14 @@ async function updateGlobal(): Promise<GlobalUpdate> {
   const posts = raw.map(scenarioPost);
 
   const scouts = raw.map((post) => bannerPost(post)).filter((scout) => scout !== null);
-  const result = applyNews({ posts: scouts, global, cards, jp, names: englishNames(global, cardData) });
+  const result = applyNews({
+    posts: scouts,
+    global,
+    cards,
+    jp,
+    names: englishNames(global, cardData, readJson<GametoraTrainee[]>(GAMETORA_TRAINEES_FILE, [])),
+    cardData,
+  });
   // A confirmed banner the news has announced is Global's own now: its known_dates.json entry has done its job, but
   // for an end the post doesn't give (kept as a confirmed date from then on).
   const known = readJson<KnownDatesFile>(KNOWN_DATES_FILE);

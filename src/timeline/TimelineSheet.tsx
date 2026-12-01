@@ -7,7 +7,7 @@ import { useRankings } from './useRankings.ts';
 import type { Entry } from './entries.ts';
 import type { Lookup, ServerKey } from './sheet/types.ts';
 import { Header } from './sheet/Header.tsx';
-import { FreeScouts, Parts, Relations } from './sheet/Navigation.tsx';
+import { FreeScouts, Merges, Parts, Relations } from './sheet/Navigation.tsx';
 import { Featured, RankNote } from './sheet/Featured.tsx';
 import { Races } from './sheet/Races.tsx';
 import { Rewards } from './sheet/Rewards.tsx';
@@ -70,6 +70,7 @@ export default function TimelineSheet({
       {nothing && entry.note && <p className={shared.empty}>{entry.note}</p>}
       <Parts entry={entry} lookup={lookup} format={format} onSelect={onSelect} />
       {cardIds.length > 0 && <RankNote scenario={scenario} server={server} upcoming={rankings?.upcoming} />}
+      <Merges entry={entry} format={format} />
       <Links news={entry.news} counterpart={entry.counterpart} />
     </Sheet>
   );

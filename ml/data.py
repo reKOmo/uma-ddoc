@@ -80,6 +80,19 @@ def promo_ids():
     return {int(i) for i, card in read(GENERATED / 'cards.json').items() if is_promo(card)}
 
 
+def merged_days():
+    """{ card id: JP day } for the cards of a Global banner that runs other JP banners with its own (`merges`): they
+    count from its own JP start (its JST date), not their own JP release. Global running 30151 and 30155 as one scout
+    hasn't caught up to 30155's JP date."""
+    glob = read(DATA / 'global_banners.json')
+    days = {}
+    for b in glob['characters'] + glob['cards']:
+        if b.get('merges'):
+            own = (pd.Timestamp(b['merges'][0]['start']) + pd.Timedelta(hours=9)).date().isoformat()
+            days.update({f['id']: to_days([own])[0] for f in b['featured'] if f.get('id')})
+    return days
+
+
 def load_cards():
     """One row per JP-released card (generated/cards.json, `pnpm build-cards`): id, name, title, rarity,
     jp, gl (days; gl NaN if not on Global), status: 'released' | 'skipped' (older than Global's progress
@@ -100,6 +113,8 @@ def load_cards():
     ]
     cards = pd.DataFrame(rows)
     cards['jp'] = to_days(cards['release_jp'])
+    merged = merged_days()
+    cards['jp'] = [min(jp, merged.get(int(i), jp)) for i, jp in zip(cards['id'], cards['jp'])]
     cards['gl'] = np.where(cards['release_gl'].notna(), to_days(cards['release_gl'].fillna('1970-01-01')), np.nan)
     caught_up_to = cards.loc[cards['gl'].notna(), 'jp'].max()
     cards['status'] = np.where(

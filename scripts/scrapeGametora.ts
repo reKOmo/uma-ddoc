@@ -26,6 +26,7 @@ const CARD_FIELDS = [
   'support_id',
   'char_id',
   'char_name',
+  'name_en_gl',
   'name_jp',
   'title_en',
   'title_ja',
@@ -101,6 +102,7 @@ async function scrapeGametora(): Promise<void> {
     id: c.card_id,
     char_id: c.char_id,
     name: c.name_jp ?? null,
+    name_en: c.name_en ?? null,
     title: c.title_jp ?? null,
   }));
   writeFileSync(GAMETORA_TRAINEES_FILE, `${jsonLines(trainees)}\n`);

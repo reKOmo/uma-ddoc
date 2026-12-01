@@ -101,6 +101,23 @@ describe('cards.json', { tags: ['data'] }, () => {
     expect(cards[30081].source).toEqual(['main_story']);
   });
 
+  it("takes Global's own name over GameTora's: the news' first, then GameTora's record of it", () => {
+    const named = (extra: Partial<GametoraCard>, name_en?: string) =>
+      buildCards({
+        upstream,
+        history,
+        gametora: gametora.map((c) => (c.support_id === 30081 ? { ...c, ...extra } : c)),
+        globalCards: {
+          ...globalCards,
+          30081: { title_en: null, release_gl: at('2026-03-26'), ...(name_en && { name_en }) },
+        },
+        iconBase: 'https://up/',
+      }).cards[30081].name.en;
+    expect(named({ name_en_gl: 'Sirius Squad' })).toBe('Sirius Squad');
+    expect(named({ name_en_gl: 'Sirius Squad' }, 'Team Sirius, Global')).toBe('Team Sirius, Global');
+    expect(named({ name_en_gl: null })).toBe('Team Sirius');
+  });
+
   it('fills a card upstream lacks from the history, in our type names', () => {
     const newer = { ...history, 30200: historyEntry(gametora[3]) };
     const withNew = buildCards({ upstream, history: newer, gametora, globalCards, iconBase: 'https://up/' }).cards;

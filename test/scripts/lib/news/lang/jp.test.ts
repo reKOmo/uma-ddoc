@@ -146,10 +146,14 @@ describe.skipIf(!existsSync(file))('the stored JP news', { tags: ['data'] }, () 
   const BANNER_SAMPLES: Record<string, string> = samples.banner;
 
   it('finds a scout banner in exactly the posts that show scout art, typed', () => {
-    // Stream recaps repeating banners that have their own posts (3528: ぱかライブTV' #8 → 3508, 3511).
-    const recaps = new Set(['3528']);
+    // Stream recaps (ぱかライブTV' 発表まとめ) repeat art of banners that have their own posts; skip those.
+    const art = new Map(posts.map((p) => [p, new Set(p.message?.match(/gacha_banner_\d+/g))]));
+    const elsewhere = (p: NewsPost, a: string) => posts.some((o) => o !== p && art.get(o)?.has(a));
     const withArt = posts
-      .filter((p) => /gacha_banner_\d+/.test(p.message ?? '') && !recaps.has(String(p.announce_id)))
+      .filter((p) => {
+        const own = [...(art.get(p) ?? [])];
+        return own.length > 0 && !(p.announce_label === 3 && own.every((a) => elsewhere(p, a)));
+      })
       .map((p) => String(p.announce_id));
     const banners = [...categories].filter(([, c]) => c.category === 'banner').map(([id]) => id);
     expect(banners.sort()).toEqual(withArt.sort());
