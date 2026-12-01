@@ -8,8 +8,11 @@
     rarity `R`/`SR`/`SSR`), mapped to upstream's codes in `shared/joinCards.ts`. "GameTora's" below means
     `data/jp_cards.json`'s (our frozen copy of GameTora's fields, 2026-10-12, then the JP news' cards with
     GameTora's id/type/charId/slug/English; a card in it never takes GameTora's list's values but its slug).
-    Type/rarity: upstream's where it has the card. `name.en`: Global's (upstream's gl list) where it has the
-    character (by `charId`), else GameTora's; group cards keep GameTora's group name ("Team Sirius"); `name.jp`:
+    Type/rarity: upstream's where it has the card. `name.en`: the news' (`data/global_cards.json` `name_en`, from the
+    post that released it: a group card's is Global's own, "Progenitors and Guides" for GameTora's "Ancestors &
+    Guides"), else GameTora's record of Global's (`name_en_gl` in its list, only where it differs: "Heirs to the
+    Throne" for its "The Throne's Assemblage"), else Global's (upstream's gl list) where it has the character (by
+    `charId`), else GameTora's; group cards otherwise keep GameTora's group name ("Team Sirius"); `name.jp`:
     GameTora's. `title.en`/`release.gl`: ours (`data/global_cards.json`), else GameTora's title;
     `title.jp`/`release.jp`: GameTora's. `source`: how it's obtained, GameTora's `obtained` (`gacha`,
     `story_event`, `promo`, `limited_quest`, `main_story`, `shop`). `links.gametora`: GameTora's page slug

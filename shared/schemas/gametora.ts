@@ -1,11 +1,14 @@
 import { z } from 'zod';
 import { CardSource, Day, GametoraType } from './common.ts';
 
-// raw/gametora_cards.json: the support card list. `rarity` 1–3 (R, SR, SSR); `url_name` the page's slug.
+// raw/gametora_cards.json: the support card list. `rarity` 1–3 (R, SR, SSR); `url_name` the page's slug;
+// `name_en_gl`: Global's name where it differs from GameTora's `char_name` (group cards: "Heirs to the Throne" for
+// "The Throne's Assemblage"; absent from a file scraped before it was kept).
 export const GametoraCardSchema = z.strictObject({
   support_id: z.int(),
   char_id: z.int(),
   char_name: z.string(),
+  name_en_gl: z.string().nullable().optional(),
   name_jp: z.string(),
   title_en: z.string().nullable(),
   title_ja: z.string(),

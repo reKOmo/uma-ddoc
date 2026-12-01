@@ -13,7 +13,7 @@ export const CardSchema = z
     ),
     rarity: Rarity,
     name: Texts.describe(
-      "The character's name (a group card's: the group's). en: Global's where it has the character, else GameTora's."
+      "The character's name (a group card's: the group's). en: the Global news' for the card, else Global's where it has the character, else GameTora's."
     ),
     title: Texts.describe(
       "The card's title, e.g. \"[Tracen Academy]\". en: Global's (data/global_cards.json), else GameTora's."
@@ -147,9 +147,11 @@ export type JpPendingCard = z.infer<typeof JpPendingCardSchema>;
 export const JpPendingFileSchema = z.array(JpPendingCardSchema);
 
 // data/global_cards.json: Global's card titles and release days, by id (a news-made release: its post's `news_url`;
-// `title_en` null when the post's list doesn't name it).
+// `title_en` null when the post's list doesn't name it; `name_en`: the name the post gives it, over GameTora's and the
+// game data's: a group card's is Global's own, "Progenitors and Guides" for GameTora's "Ancestors & Guides").
 export const GlobalCardSchema = z.strictObject({
   title_en: z.string().nullable(),
+  name_en: z.string().optional(),
   release_gl: DatedDay,
   news_url: z.string().optional(),
 });

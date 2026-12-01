@@ -45,12 +45,16 @@ export function buildCards({ upstream, history = {}, gametora = [], globalCards 
   cards: CardsFile;
   stats: { gl: CardStatsFile; jp: CardStatsFile };
 } {
-  // The history; GameTora only for slugs.
+  // The history; GameTora only for slugs and Global's names (`name_en_gl`, where it differs from GameTora's own).
   const gt = new Map<number, JpCard>(
     Object.entries(history).map(([id, entry]): [number, JpCard] => [Number(id), entry])
   );
   const slugs = new Map<number, string>();
-  for (const c of gametora) if (c.url_name) slugs.set(c.support_id, c.url_name);
+  const glNames = new Map<number, string>();
+  for (const c of gametora) {
+    if (c.url_name) slugs.set(c.support_id, c.url_name);
+    if (c.name_en_gl) glNames.set(c.support_id, c.name_en_gl);
+  }
   const own: Record<
     number,
     { type: CardType | undefined; rarity: Rarity | undefined; name: Partial<Record<Server, string>> }
@@ -84,7 +88,11 @@ export function buildCards({ upstream, history = {}, gametora = [], globalCards 
       type: up?.type ?? g.type,
       rarity: up?.rarity ?? g.rarity,
       name: {
-        en: (!group && (up?.name.gl ?? globalName.get(g?.charId))) || (g?.name.en ?? up?.name.gl ?? null),
+        // Global's own first: the news', then GameTora's record of it (a group card's can differ from GameTora's name).
+        en:
+          gl?.name_en ??
+          glNames.get(id) ??
+          ((!group && (up?.name.gl ?? globalName.get(g?.charId))) || (g?.name.en ?? up?.name.gl ?? null)),
         jp: g?.name.jp ?? up?.name.jp ?? null,
       },
       title: { en: gl?.title_en ?? g?.title.en ?? null, jp: g?.title.jp ?? null },

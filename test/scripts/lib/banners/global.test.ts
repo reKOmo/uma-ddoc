@@ -126,7 +126,12 @@ describe('applyNews', () => {
   it("records the cards' Global releases, leaving the seeded ones alone", () => {
     expect(result.cards).toEqual({
       30072: CARDS[30072],
-      30126: { title_en: '[Calm Breeze]', release_gl: at('2026-10-07'), news_url: 'https://umamusume.com/news/1089/' },
+      30126: {
+        title_en: '[Calm Breeze]',
+        name_en: 'Yamanin Zephyr',
+        release_gl: at('2026-10-07'),
+        news_url: 'https://umamusume.com/news/1089/',
+      },
     });
     // (A copy: what an earlier run took from the posts is taken again.)
     expect(result.global.cards.at(-1)).toEqual(SEEDED.cards[0]);

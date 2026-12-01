@@ -51,7 +51,7 @@
         },
         "required": ["en", "jp"],
         "additionalProperties": false,
-        "description": "The character's name (a group card's: the group's). en: Global's where it has the character, else GameTora's."
+        "description": "The character's name (a group card's: the group's). en: the Global news' for the card, else Global's where it has the character, else GameTora's."
       },
       "title": {
         "type": "object",

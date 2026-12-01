@@ -26,6 +26,7 @@ const CARD_FIELDS = [
   'support_id',
   'char_id',
   'char_name',
+  'name_en_gl',
   'name_jp',
   'title_en',
   'title_ja',

@@ -210,7 +210,12 @@ function markNew(made: NewsBanner[], kinds: Record<Kind, Banner[]>, nextCards: C
         const known = nextCards[key]?.release_gl.date;
         item.new = !known || known >= day;
         if (!known)
-          nextCards[key] = { title_en: item.title ?? null, release_gl: dated(day, 'news'), news_url: banner.news_url };
+          nextCards[key] = {
+            title_en: item.title ?? null,
+            name_en: item.name,
+            release_gl: dated(day, 'news'),
+            news_url: banner.news_url,
+          };
       } else {
         const first = firstOutfit.get(item.id);
         item.new = !first || first >= banner.start.date;
