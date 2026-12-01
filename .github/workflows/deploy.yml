@@ -1,8 +1,8 @@
 # Builds the site with fresh card data from upstream and deploys it to GitHub
 # Pages. Runs daily so new cards show up without a commit. If the card data
 # breaks a test, the job fails (GitHub emails you) and the last good deploy
-# stays live. On a pull request it only builds and tests: `build` is the check
-# main's ruleset requires before a PR can merge.
+# stays live. On a pull request it only builds and tests: `build` and `e2e` are
+# the checks main's ruleset requires before a PR can merge.
 name: Deploy site
 
 on:
@@ -24,8 +24,15 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  # Fresh data from upstream, the news and the scraped sites, handed to the jobs below (they run in parallel).
+  generate:
     runs-on: ubuntu-latest
+    outputs:
+      # A PR merge: main's ruleset made the PR pass every check on this exact tree (branch up to date with main), so
+      # the merge only regenerates the data, builds and deploys. A direct push (admin bypass) still runs every test.
+      merged-pr: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Merge pull request #') }}
+    env:
+      MERGED_PR: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Merge pull request #') }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v5
@@ -35,11 +42,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Lint and format check
+        if: env.MERGED_PR != 'true'
         run: pnpm lint
       - name: Generate card data
         run: pnpm update-cards
       # After update-cards: the code imports generated/ (card data, sources.json), which a fresh checkout lacks.
       - name: Type check
+        if: env.MERGED_PR != 'true'
         run: pnpm typecheck
       - name: Scrape new cards, scenarios and JP's event history from GameTora
         run: pnpm scrape-gametora
@@ -63,18 +72,32 @@ jobs:
       # After the predictions: the advice is matched to Global's banners, predicted ones included.
       - name: Fetch pull advice from Luh's Support Card Encyclopedia
         run: pnpm fetch-pull-guide
-      # The code tests only; the data tests run in the `data` job below.
-      - name: Test
-        run: pnpm test:code
-      # What the data tests read: the records as this build rebuilt them, and generated/.
+      # The records as this run rebuilt them, and generated/.
       - uses: actions/upload-artifact@v7
         with:
           name: data
           path: |
             data
             generated
-      - name: End-to-end tests (the app in a browser)
-        run: pnpm exec playwright install --with-deps --only-shell chromium && pnpm test:e2e
+
+  build:
+    needs: generate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+      # The code tests only; the data tests run in the `data` job.
+      - name: Test
+        if: needs.generate.outputs.merged-pr != 'true'
+        run: pnpm test:code
       - name: Build
         run: pnpm build
       - uses: actions/configure-pages@v6
@@ -84,11 +107,30 @@ jobs:
         with:
           path: dist
 
-  # The data tests (pnpm test:data) on what `build` generated. New news can fail them while the code works (a post the
+  e2e:
+    needs: generate
+    if: needs.generate.outputs.merged-pr != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+      - name: End-to-end tests (the app in a browser)
+        run: pnpm exec playwright install --with-deps --only-shell chromium && pnpm test:e2e
+
+  # The data tests (pnpm test:data) on what `generate` made. New news can fail them while the code works (a post the
   # parsers don't read right), so they block neither a merge nor the deploy; a failure still fails the run and GitHub
   # emails you.
   data:
-    needs: build
+    needs: generate
+    if: needs.generate.outputs.merged-pr != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -111,8 +153,9 @@ jobs:
         run: pnpm test:data
 
   deploy:
-    needs: build
-    if: github.event_name != 'pull_request'
+    needs: [build, e2e]
+    # e2e is skipped on a PR merge; without !cancelled() a skipped need skips the deploy too.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.e2e.result) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
