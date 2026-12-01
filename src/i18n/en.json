@@ -168,6 +168,7 @@
         "line": "Global ≈ {{date}}"
       }
     },
+    "predictedFrom_zero": "Predicted from JP's dates ({{dates}}), lined up with a date Global has already announced.",
     "predictedFrom_one": "Predicted from JP's dates ({{dates}}); could be {{count}} day earlier or later.",
     "predictedFrom_other": "Predicted from JP's dates ({{dates}}); could be {{count}} days earlier or later.",
     "confirmedFrom": "Dates confirmed by the official release schedule; JP's were {{dates}}.",

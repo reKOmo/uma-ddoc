@@ -75,7 +75,10 @@
   earliest trainee banner from this one's start on, by English name (ours, else GameTora's `name_en` in
   `raw/gametora_trainees.json`), not title (Global's title for an outfit it hasn't run is known nowhere).
   The predictor skips those JP banners, and their cards count as released at the merged banner's own JP date
-  (`ml/data.py` `merged_days()`), so a merge doesn't pull every prediction forward. Each `merges` entry keeps its JP
+  (`ml/data.py` `merged_days()`), so a merge doesn't pull every prediction forward. Its end is a known date instead
+  (`ml/adjust.py` `merged_end_dates()`: JP's 30155 ended Mar 29 → Global's 30151 Dec 25), so the next banner follows it
+  with no gap; a start on a known date isn't moved off a Friday / Saturday and has no range ("lined up with a date
+  Global has already announced"). Each `merges` entry keeps its JP
   banner's `items` (ids, main first): the Timeline sheet lists them under "JP banners in this scout" above the links, labelled
   like their bars, each a link to it on JP; on JP, a merged-in banner's "See on Global" opens the merged one.
 

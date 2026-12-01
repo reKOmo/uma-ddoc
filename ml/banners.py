@@ -86,8 +86,9 @@ def confirmation(known):
     }
 
 
-def predict_banners(predict, anchor_jp, fitted_at):
-    """predict: JP days (sorted) → (Global days, ± days); anchor_jp: last JP day Global has released."""
+def predict_banners(predict, anchor_jp, fitted_at, known_jp=frozenset()):
+    """predict: JP days (sorted) → (Global days, ± days); anchor_jp: last JP day Global has released; known_jp: the
+    known dates' JP days (a start on one isn't moved off a weekend)."""
     jp, chars, titles = english_names()
     glob = read(DATA / 'global_banners.json')
     # (and the JP banners a Global one runs with its own as one scout: `merges`)
@@ -113,8 +114,10 @@ def predict_banners(predict, anchor_jp, fitted_at):
         if not todo:
             result[kind] = []
             continue
-        starts, margin = predict(np.floor([epoch_days(b['start']) for b in todo]))
-        starts = snap_weekday(starts)
+        jp_days = np.floor([epoch_days(b['start']) for b in todo])
+        starts, margin = predict(jp_days)
+        on_known = np.isin(jp_days, list(known_jp))
+        starts, margin = snap_weekday(starts, keep=on_known), np.where(on_known, 0, margin)  # (on a known date: no range)
         # Global keeps JP's banner lengths (88% of card banners to the day): only the starts move.
         lengths = np.round([epoch_days(b['end']) - epoch_days(b['start']) for b in todo])
         ends = starts + np.maximum(lengths, 1)

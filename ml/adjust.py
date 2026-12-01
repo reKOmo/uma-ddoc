@@ -6,9 +6,10 @@
   official news) that reruns a JP banner newer than Global's card releases have reached: its JP start →
   its Global start (Global reruns JP's banners under JP's ids). Predictions are interpolated between
   them and extrapolated past the last one. Also every Global event paired with a JP one (events.py): its JP start
-  day (JST) → its Global start day (UTC), for JP days the others don't give.
+  day (JST) → its Global start day (UTC), for JP days the others don't give. A Global banner running several JP
+  ones as one scout (`merges`) also gives its end: the last of those JP banners' end → its own.
 - weekdays: Global banners start at 22:00 UTC, i.e. 07:00 JST the next day, and never on a Japanese
-  weekend, so a predicted UTC date is never a Friday or Saturday.
+  weekend, so a predicted UTC date is never a Friday or Saturday; one on a known date stays where it is.
 """
 
 import json
@@ -21,11 +22,14 @@ from data import DATA, jp_banners, read, to_date, to_days
 KNOWN_DATES = DATA / 'known_dates.json'
 
 
-def snap_weekday(days):
-    """Rounds to whole days and moves a UTC Friday back to Thursday, a Saturday on to Sunday."""
+def snap_weekday(days, keep=None):
+    """Rounds to whole days and moves a UTC Friday back to Thursday, a Saturday on to Sunday. `keep` (booleans): days
+    on a known date, left where they are (Global's merged 30151 ends on a Friday, Dec 25, and the next banner starts
+    then)."""
     days = np.round(days)
     weekday = (days.astype(int) + 3) % 7  # 0 = Monday (day 0, 1970-01-01, was a Thursday)
-    return np.where(weekday == 4, days - 1, np.where(weekday == 5, days + 1, days))
+    snapped = np.where(weekday == 4, days - 1, np.where(weekday == 5, days + 1, days))
+    return snapped if keep is None else np.where(keep, days, snapped)
 
 
 def in_order(points):
@@ -83,7 +87,23 @@ def banner_end_dates(banners):
     the release schedule ends Global's on Dec 2."""
     jp = jp_banners()
     jp_end = {b['id']: b.get('end') for b in jp['characters'] + jp['cards']}
-    pairs = [(jp_end[b['id']], b['end']) for b in banners if b.get('end') and jp_end.get(b['id'])]
+    return end_days([(jp_end[b['id']], b['end']) for b in banners if b.get('end') and jp_end.get(b['id'])])
+
+
+def merged_end_dates(banners):
+    """(jp, gl) days of the ends of Global banners running several JP ones as one scout (`merges`): the last of those
+    JP banners' end → the Global banner's end (its start pairs only its own JP banner's start: JP's 30151 Feb 24 →
+    Dec 1, and JP's 30155 ended Mar 29 → Global's 30151 Dec 25)."""
+    pairs = []
+    for b in banners:
+        ends = [m['end'] for m in b.get('merges', []) if m['end']]
+        if ends and b.get('end'):
+            pairs.append((max(ends), b['end']))
+    return end_days(pairs)
+
+
+def end_days(pairs):
+    """(jp end, gl end) moments → (jp, gl) days each side's next banner starts on (the end + 1 s: JP's in JST)."""
     if not pairs:
         return []
     after = lambda iso, hours: (pd.Timestamp(iso) + pd.Timedelta(hours=hours, seconds=1)).date().isoformat()  # noqa: E731
@@ -118,7 +138,8 @@ def load_known_dates(after_jp, events=()):
     # (only the news' starts: a confirmed or predicted date isn't a known one)
     glob = read(DATA / 'global_banners.json', fills=False)
     from_banners = {}
-    for jp, gl in banner_dates(glob['characters'] + glob['cards']):
+    banners = glob['characters'] + glob['cards']
+    for jp, gl in [*banner_dates(banners), *merged_end_dates(banners)]:
         if jp > after_jp and jp not in by_hand:
             from_banners[float(jp)] = min(float(gl), from_banners.get(float(jp), np.inf))
     known = merge_in_order(known, from_banners, 'Global banner')
