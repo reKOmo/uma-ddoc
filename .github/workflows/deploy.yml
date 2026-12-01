@@ -30,9 +30,9 @@ jobs:
     outputs:
       # A PR merge: main's ruleset made the PR pass every check on this exact tree (branch up to date with main), so
       # the merge only regenerates the data, builds and deploys. A direct push (admin bypass) still runs every test.
-      merged-pr: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Merge pull request #') }}
+      merged-pr: "${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Merge pull request #') }}"
     env:
-      MERGED_PR: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Merge pull request #') }}
+      MERGED_PR: "${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Merge pull request #') }}"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v5
