@@ -193,6 +193,7 @@
     "items": "Other rewards",
     "itemCount": "{{name}} × {{count}}",
     "includes": "Includes",
+    "merges": "JP banners in this scout",
     "schedule": "Schedule",
     "endsIn": "ends in {{duration}}",
     "timeLeft": "{{duration}} left",

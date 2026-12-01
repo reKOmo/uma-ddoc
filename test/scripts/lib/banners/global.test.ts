@@ -98,7 +98,7 @@ const post = (id: number, posted: string, start: string, extra: Partial<BannerPo
 });
 
 const apply = (posts: BannerPost[], global: BannerFile = SEEDED, cards: GlobalCardsFile = CARDS) =>
-  applyNews({ posts, global, cards, jp: JP, names: englishNames(global, CARD_DATA) });
+  applyNews({ posts, global, cards, jp: JP, names: englishNames(global, CARD_DATA), cardData: CARD_DATA });
 
 describe('applyNews', () => {
   const result = apply([post(1089, '2026-10-07T22:00:00Z', '2026-10-07T22:00:00.000Z')]);
@@ -190,5 +190,80 @@ describe('applyNews', () => {
         reason: 'the post lists it as a support banner, JP as a character one',
       },
     ]);
+  });
+});
+
+describe('a post running two JP banners as one scout', () => {
+  // JP's 30140 and 30141; Global's post for 30140 lists 30141's SSR and an R card too.
+  const jp = fixture<BannerFile>({
+    characters: [],
+    cards: [
+      {
+        id: 30140,
+        start: at('2023-01-01T03:00:00.000Z', 'gametora'),
+        end: at('2023-01-10T02:59:59.000Z', 'gametora'),
+        featured: [item(30200, 1001, 'JP一', '[JP title one]', 3, { type: 'speed' })],
+      },
+      {
+        id: 30141,
+        start: at('2023-01-10T03:00:00.000Z', 'gametora'),
+        end: at('2023-01-20T02:59:59.000Z', 'gametora'),
+        featured: [item(30201, 9001, 'JP群', '[JP title two]', 3, { type: 'group' })],
+      },
+    ],
+  });
+  const cardData = fixture<CardsFile>({
+    30200: { id: 30200, charId: 1001, rarity: 'SSR', type: 'speed', name: { en: 'Alpha' }, title: { en: '[Morning]' } },
+    30201: { id: 30201, charId: 9001, rarity: 'SSR', type: 'group', name: { en: 'Group A' }, title: { en: '[Glory]' } },
+    10100: {
+      id: 10100,
+      charId: 1001,
+      rarity: 'R',
+      type: 'speed',
+      name: { en: 'Alpha' },
+      title: { en: '[Tracen Academy]' },
+    },
+  });
+  const merged = post(1100, '2026-12-01T22:00:00Z', '2026-12-01T22:00:00.000Z', {
+    banners: [
+      {
+        gachaId: 30140,
+        type: 'support',
+        start: '2026-12-01T22:00:00.000Z',
+        end: '2026-12-25T21:59:00.000Z',
+        image: 'official-30140.png',
+        featured: [
+          { rarity: 'SSR', title: 'Glory', name: 'Group B' }, // Global's own group name
+          { rarity: 'SSR', title: 'Morning', name: 'Alpha' },
+          { rarity: 'R', title: 'Tracen Academy', name: 'Alpha' },
+        ],
+      },
+    ],
+  });
+  const r = applyNews({
+    posts: [merged],
+    global: SEEDED,
+    cards: CARDS,
+    jp,
+    names: englishNames(SEEDED, cardData),
+    cardData,
+  });
+  const banner = present(
+    r.global.cards.find((b) => b.id === 30140),
+    'banner'
+  );
+
+  it('takes every card the post lists, in its order, R as from_news, and names the JP banners it runs', () => {
+    expect(banner.featured.map((i) => [i.id, i.name, i.title, i.from_news])).toEqual([
+      [30201, 'Group B', '[Glory]', undefined],
+      [30200, 'Alpha', '[Morning]', undefined],
+      [10100, 'Alpha', '[Tracen Academy]', true],
+    ]);
+    expect(banner.merges).toEqual([
+      { id: 30140, start: '2023-01-01T03:00:00.000Z', end: '2023-01-10T02:59:59.000Z', cards: [30200] },
+      { id: 30141, start: '2023-01-10T03:00:00.000Z', end: '2023-01-20T02:59:59.000Z', cards: [30201] },
+    ]);
+    expect(Object.keys(r.cards)).toEqual(expect.arrayContaining(['10100', '30200', '30201']));
+    expect(r.banners[0].unmatched).toEqual([]);
   });
 });

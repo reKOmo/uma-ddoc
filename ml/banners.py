@@ -9,7 +9,8 @@ JP's official art as `news_image` when the JP news showed it) with Global start 
 with lo / hi: its range from the backtest), plus predicted: true, jp_start, jp_end, news_url (JP's post, when the JP
 news showed it).
 Banners Global already has (data/global_banners.json, ours: seeded from GameTora, kept up from the
-official news) are left out, whatever their dates. Banners with confirmed dates (data/known_dates.json
+official news) are left out, whatever their dates, and so are the JP banners one of them runs as one scout
+with its own (`merges`). Banners with confirmed dates (data/known_dates.json
 `banners`) take them: start and end with status confirmed and its source.
 Names and titles are swapped for English ones where we have them (Global banners, our cards in
 generated/cards.json); the rest stay Japanese.
@@ -89,7 +90,10 @@ def predict_banners(predict, anchor_jp, fitted_at):
     """predict: JP days (sorted) → (Global days, ± days); anchor_jp: last JP day Global has released."""
     jp, chars, titles = english_names()
     glob = read(DATA / 'global_banners.json')
-    on_global = {b['id'] for b in glob['characters'] + glob['cards']}
+    # (and the JP banners a Global one runs with its own as one scout: `merges`)
+    on_global = {b['id'] for b in glob['characters'] + glob['cards']} | {
+        m['id'] for b in glob['characters'] + glob['cards'] for m in b.get('merges', [])
+    }
     confirmed = confirmed_banners()
     # Global doesn't get promo cards: they're left out of a banner, and a banner of nothing else isn't predicted.
     promo = promo_ids()

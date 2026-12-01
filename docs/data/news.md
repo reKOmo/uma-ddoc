@@ -67,6 +67,14 @@
   (132 of 134 on 2026-10-13). Predicted banners keep JP's post as `news_url` (the sheet: "Read JP's announcement"). Verified: from the
   news alone it rebuilt 30134/30135 identical to GameTora's. A banner whose id JP lacks, or whose type (from the post)
   isn't JP's, is skipped (listed in the summary); so are paid scouts.
+- **Merged banners**: Global sometimes runs several JP banners as one scout under the first one's id (Global's 30151,
+  2026-12 = JP's 30151 + 30155). The post's support cards JP's banner lacks are added from our card data, by English
+  title and rarity (a group card's name is Global's own: "Progenitors and Guides" vs GameTora's "Ancestors & Guides"),
+  R cards as `from_news`; the JP banners their SR / SSR cards debuted on go in `merges` (own id first, JP's dates).
+  The predictor skips those JP banners, and their cards count as released at the merged banner's own JP date
+  (`ml/data.py` `merged_days()`), so a merge doesn't pull every prediction forward. Each `merges` entry keeps its JP
+  banner's cards (main first): the Timeline sheet lists them under "JP banners in this scout" above the links, labelled
+  like their bars, each a link to it on JP; on JP, a merged-in banner's "See on Global" opens the merged one.
 
 - **One parser, two languages** (`scripts/lib/news/lang/`): the news parsers (news/categorize, banners/posts,
   events/blocks, events/rewards, events/) are shared and take a lexicon `lang` (English by default): every pattern they

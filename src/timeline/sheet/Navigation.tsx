@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Pill from '../../ui/Pill.tsx';
 import { FanTl } from '../../ui/FanTl.tsx';
 import { dateRange } from '../../lib/dates.ts';
+import { timelineUrl } from '../../routes.ts';
 import { barLabel, entryTitle, labelIsFan } from '../format.ts';
 import type { Entry } from '../entries.ts';
 import type { NavigationProps } from './types.ts';
@@ -97,6 +98,28 @@ export function Parts({ entry, lookup, format, onSelect }: NavigationProps) {
               )}
             </button>
             <small>{dateRange(part, format.short)}</small>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+// A Global banner running several JP banners as one scout: each of them, a link to it on JP's calendar.
+export function Merges({ entry, format }: Pick<NavigationProps, 'entry' | 'format'>) {
+  const { t } = useTranslation();
+  if (!entry.merges.length) return null;
+  return (
+    <>
+      <h3 className={shared.heading}>{t('timeline.merges')}</h3>
+      <ul className={shared.list}>
+        {entry.merges.map((merged) => (
+          <li key={String(merged.jp)}>
+            <a className={styles.part} href={timelineUrl('jp', merged.jp)}>
+              <span className={styles.dot} data-tone={merged.tone} aria-hidden="true" />
+              {barLabel({ main: merged.main, name: null, kind: 'cards', group: 'cards' })}
+            </a>
+            <small>{dateRange(merged, format.short)}</small>
           </li>
         ))}
       </ul>

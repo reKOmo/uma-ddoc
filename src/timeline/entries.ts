@@ -32,6 +32,9 @@ type Relation = {
   start: string;
   end: string | null;
 };
+// A JP banner a Global one runs as part of its scout (banners' `merges`): its id on JP's calendar, JP's dates, and
+// its main card and type colour as its own bar would show them.
+type Merged = Pick<Entry, 'main' | 'tone' | 'start' | 'end'> & { jp: BannerId };
 // A free scout window: on a campaign, its banner's entry; on a banner, its campaign's (null: none on the calendar);
 // single or 10x, the free scouts in it.
 type ScoutRow = Pick<FreeScout, 'scout' | 'start' | 'end' | 'size' | 'scouts'> & { target: string | null };
@@ -70,6 +73,7 @@ export type Entry = {
   // the same banner or event on the other server (filled by the Timeline page from loadTimeline()'s `others`), or null
   counterpart: Counterpart | null;
   relations: Relation[];
+  merges: Merged[];
   parent: string | null;
   parts: string[];
   note: string | null;
@@ -168,6 +172,16 @@ function bannerEntry(
         end: banner.rerun.end?.date ?? null,
       },
     ].filter((r): r is Relation => Boolean(r)),
+    merges: (banner.merges ?? []).map((m): Merged => {
+      const main = banner.featured.find((f) => f.id === m.cards[0]);
+      return {
+        jp: m.id,
+        start: m.start,
+        end: m.end,
+        main: main ? { name: main.name, others: m.cards.length - 1 } : null,
+        tone: `type-${main?.type ?? 'none'}`,
+      };
+    }),
     parent: null,
     parts: [],
     note: banner.note ?? null,
@@ -245,6 +259,7 @@ export function eventEntries(
       relations: parent
         ? [{ type: 'partOf' as const, target: key(parent.id), start: parent.start.date, end: parent.end?.date ?? null }]
         : [],
+      merges: [],
       parent: parent ? key(parent.id) : null,
       parts: (parts.get(event.id) ?? []).map((part) => key(part.id)),
       note: null,
