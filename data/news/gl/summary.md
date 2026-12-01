@@ -1,22 +1,39 @@
-# Umamusume news — 2026-11-30 23:44 UTC
+# Umamusume news — 2026-12-01 23:44 UTC
 
-2 new, 0 edited.
+12 new, 1 edited.
 
 ## New
 
-- [New 2nd Anniversary Spotlight Pretty Derby and 2nd Anniversary Support Card Scouts coming soon!](https://umamusume.com/news/1191/) — banner, announced
-- [StarHorse4 Transfer Requests coming soon!](https://umamusume.com/news/1196/) — event / transfer_requests, announced
+- [Regarding [Turbo Engine! Full Throttle!] Twin Turbo's Evolved Skill Title](https://umamusume.com/news/100125/) — other / misc
+- [3★ and SSR Guaranteed Head Start Scout Race 2 now available!](https://umamusume.com/news/1193/) — banner, started
+- [2nd Anniversary Pretty Derby and 2nd Anniversary Support Card Scouts out now!](https://umamusume.com/news/1192/) — banner, started
+- [The story event Leap into a New World! is here!](https://umamusume.com/news/1198/) — event / story, started
+- [The new Career Scenario Grandmasters: Legacies Immortal is here!](https://umamusume.com/news/1195/) — other / misc, started
+- [StarHorse4 Transfer Requests now available!](https://umamusume.com/news/1197/) — event / transfer_requests, started
+- [2nd Anniversary Celebration Part 2 now available!](https://umamusume.com/news/1194/) — event / celebration, started
+- [Up to 120 free scouts! Daily Free 10x Scout has begun!](https://umamusume.com/news/1190/) — event / campaign, started
+- [2nd Anniversary Celebration items now available on the Cygames WebStore!](https://umamusume.com/news/100104/) — other / sale, started
+- [Introducing Memory Markers](https://umamusume.com/news/100112/) — other / update
+- [Update Announcement](https://umamusume.com/news/100111/) — other / update
+- [Update Announcement](https://umamusume.com/news/1201/) — other / update
+
+## Edited
+
+- [3★ and SSR Guaranteed Head Start Scouts now available!](https://umamusume.com/news/122/) — banner, started
 
 
 ## Global repository (data/)
 
-- Added trainee banner 30150: 2026-12-01 22:00 UTC → 2026-12-25 21:59 UTC — [Turbo Engine! Full Throttle!] Twin Turbo, [Clear Bliss] Mr. C.B.
-- Added support card banner 30151: 2026-12-01 22:00 UTC → 2026-12-25 21:59 UTC — [Dead End: Blocking the Path] Jungle Pocket, [Gentle and Sleek] Mejiro Dober, [Your Laugh After School] Symboli Rudolf, [Ah, Wonderful Saccharinity] Agnes Tachyon, [Radiant] Mejiro Ramonu
-- Card 20056 [Dead End: Blocking the Path] out on Global 2026-12-01
-- Card 20057 [Gentle and Sleek] out on Global 2026-12-01
-- Card 20058 [Your Laugh After School] out on Global 2026-12-01
-- Card 20059 [Ah, Wonderful Saccharinity] out on Global 2026-12-01
-- Card 30134 [Radiant] out on Global 2026-12-01
-- Added transfer_requests event "transfer_requests" (2026-12-01)
+- Updated transfer_requests event "transfer_requests" (2026-12-01)
+- Added login_bonus event "2nd Anniversary Login Bonus Part 1" (2026-12-01) — cards: [Unyielding Resolve] Symboli Kris S
+- Added gift event "2nd Anniversary gift" (2026-12-01)
+- Added missions event "2nd Anniversary Celebration Missions Part 2" (2026-12-01) — cards: [Unyielding Resolve] Symboli Kris S
+- Added sale event "Discounted Carats" (2026-12-01)
+- Added sale event "Special voucher and carat packs" (2026-12-01)
+- Added campaign event "Daily Free 10x Scout" (2026-12-01)
+- Updated story event "Leap into a New World!" (2026-12-01) — cards: [Hold Aloft the Blazing Torch] Katsuragi Ace; titles: Leap into a New World!
+- Added shop event "2nd Anniversary Celebration Shop" (2025-12-01)
+- Added celebration event "2nd Anniversary Celebration Part 2" (2025-12-01)
 - Edited since labelled: post 155 "List of Known Issues": label it again (pnpm gold:review)
+- Edited since labelled: post 122 "3★ and SSR Guaranteed Head Start Scouts now available!": label it again (pnpm gold:review)
 - Unsure: post 1168 "New title missions are here!" is event/missions by the rules, other/update by the model: label it (pnpm gold:review)
