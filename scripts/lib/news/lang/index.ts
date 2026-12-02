@@ -13,7 +13,7 @@ export type Block = {
 };
 // A `title.match(re)` that matched (its `input` is the title).
 export type Match = RegExpMatchArray & { input: string };
-// What `dateRef(posted)` gives the period parser: Global's the post's UTC year, JP's the post's time (ISO).
+// What `dateRef(posted)` gives the period parser: the post's time (ISO); Global's tests may pass a bare year.
 export type DateRef = number | string;
 export type Period = { start: string | null; end: string | null };
 export type BannerType = 'character' | 'support';
