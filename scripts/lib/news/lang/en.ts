@@ -57,10 +57,9 @@ export const COMMUNITY_IDS: number = 200_000;
 export const en: Lexicon = {
   server: 'gl',
   cardLang: 'en',
-  // Dates: parsePeriod(text, dateRef(posted)) (the post's UTC year fills a missing one).
-  // (dateRef gives a year here; Number() only tells the type checker.)
-  parsePeriod: (text, ref) => parsePeriod(text, Number(ref)),
-  dateRef: (posted) => new Date(posted).getUTCFullYear(),
+  // Dates: parsePeriod(text, dateRef(posted)) (the post's time: its UTC year fills a missing one).
+  parsePeriod: (text, ref) => parsePeriod(text, ref),
+  dateRef: (posted) => posted,
   // A post's HTML before any parser reads it (nothing to fix in English posts).
   clean: (html) => html,
 
