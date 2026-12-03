@@ -1,14 +1,10 @@
-# Umamusume news — 2026-12-02 23:43 UTC
+# Umamusume news — 2026-12-03 23:43 UTC
 
-1 new, 1 edited.
+1 new, 0 edited.
 
 ## New
 
-- [Umamusume: Pretty Derby Grandmasters: Legacies Immortal Celebration Event](https://umamusume.com/news/200017/) — other / community
-
-## Edited
-
-- [Regarding [Turbo Engine! Full Throttle!] Twin Turbo's Evolved Skill Title](https://umamusume.com/news/100125/) — other / misc
+- [Regarding Player Misconduct](https://umamusume.com/news/100126/) — other / misc
 
 
 ## Global repository (data/)

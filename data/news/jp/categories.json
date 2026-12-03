@@ -1,4 +1,5 @@
 [
+{"id": 3588, "category": "event", "kind": "celebration", "phase": "announced", "name": null, "source": "model", "confidence": 0.997, "flag": null, "units": [{"role": "event", "kind": null}, {"role": "part", "kind": "login_bonus"}, {"role": "none", "kind": null}]},
 {"id": 3587, "category": "other", "kind": "community", "phase": null, "name": null, "source": "model", "confidence": 0.998, "flag": null, "units": []},
 {"id": 3585, "category": "other", "kind": "update", "phase": null, "name": null, "source": "model", "confidence": 0.998, "flag": null, "units": []},
 {"id": 3583, "category": "event", "kind": "story", "phase": "started", "name": null, "source": "model", "confidence": 0.996, "flag": null, "units": [{"role": "event", "kind": null}, {"role": "event", "kind": null}, {"role": "event", "kind": null}, {"role": "event", "kind": null}]},
