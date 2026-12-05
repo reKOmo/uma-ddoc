@@ -10,6 +10,7 @@
 {"id": 3581, "category": "other", "kind": "update", "phase": "started", "name": null, "source": "model", "confidence": 0.999, "flag": null, "units": []},
 {"id": 3580, "category": "other", "kind": "update", "phase": "started", "name": null, "source": "model", "confidence": 0.998, "flag": null, "units": []},
 {"id": 3579, "category": "other", "kind": "update", "phase": null, "name": null, "source": "model", "confidence": 1.0, "flag": null, "units": []},
+{"id": 3577, "category": "event", "kind": "legend_race", "phase": "announced", "name": null, "source": "model", "confidence": 0.992, "flag": null, "units": [{"role": "event", "kind": null}, {"role": "event", "kind": null}, {"role": "event", "kind": null}]},
 {"id": 3576, "category": "other", "kind": "roundup", "phase": null, "name": null, "source": "model", "confidence": 0.964, "flag": null, "units": []},
 {"id": 3573, "category": "event", "kind": "masters_challenge", "phase": "started", "name": null, "source": "model", "confidence": 0.992, "flag": null, "units": [{"role": "event", "kind": null}]},
 {"id": 3572, "category": "event", "kind": "masters_challenge", "phase": "announced", "name": null, "source": "model", "confidence": 0.991, "flag": null, "units": [{"role": "event", "kind": null}]},
