@@ -1,10 +1,10 @@
-# Umamusume news (JP) — 2026-12-05 23:43 UTC
+# Umamusume news (JP) — 2026-12-06 23:43 UTC
 
 1 new, 0 edited.
 
 ## New
 
-- [レジェンドレース開催決定！](https://umamusume.jp/news/detail/?id=3577) — event / legend_race, announced
+- [レジェンドレース開催！](https://umamusume.jp/news/detail/?id=3578) — event / legend_race, started
 
 
 ## JP record
