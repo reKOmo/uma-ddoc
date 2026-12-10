@@ -1,10 +1,10 @@
-# Umamusume news — 2026-12-07 23:43 UTC
+# Umamusume news — 2026-12-10 23:43 UTC
 
-0 new, 1 edited.
+1 new, 0 edited.
 
-## Edited
+## New
 
-- [List of Known Issues](https://umamusume.com/news/155/) — other / issue
+- [Data Update](https://umamusume.com/news/100124/) — other / update
 
 
 ## Global repository (data/)
