@@ -1,8 +1,8 @@
-# Umamusume news (JP) — 2026-12-10 23:43 UTC
+# Umamusume news (JP) — 2026-12-11 23:43 UTC
 
-1 new, 0 edited.
+0 new, 1 edited.
 
-## New
+## Edited
 
 - [12/7より実施中の緊急メンテナンスに関するお知らせ](https://umamusume.jp/news/detail/?id=3594) — other / maintenance
 
