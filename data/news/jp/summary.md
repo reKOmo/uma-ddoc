@@ -1,4 +1,4 @@
-# Umamusume news (JP) — 2026-12-11 23:43 UTC
+# Umamusume news (JP) — 2026-12-15 23:43 UTC
 
 0 new, 1 edited.
 
