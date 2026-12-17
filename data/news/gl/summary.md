@@ -1,10 +1,10 @@
-# Umamusume news — 2026-12-15 23:43 UTC
+# Umamusume news — 2026-12-17 23:43 UTC
 
 1 new, 0 edited.
 
 ## New
 
-- [The story event Leap into a New World! has ended!](https://umamusume.com/news/1199/) — event / story, ended
+- [Maintenance to Address PHP Vulnerability](https://umamusume.com/news/100127/) — other / maintenance
 
 
 ## Global repository (data/)
