@@ -1,10 +1,13 @@
-# Umamusume news (JP) — 2026-12-15 23:43 UTC
+# Umamusume news (JP) — 2026-12-21 23:43 UTC
 
-0 new, 1 edited.
+4 new, 0 edited.
 
-## Edited
+## New
 
-- [12/7より実施中の緊急メンテナンスに関するお知らせ](https://umamusume.jp/news/detail/?id=3594) — other / maintenance
+- [不正アクセスに伴う連携パスワードおよびシリアルコードへの対応について](https://umamusume.jp/news/detail/?id=3599) — other / misc
+- [12/7より実施中の緊急メンテナンスに関するお知らせ](https://umamusume.jp/news/detail/?id=3598) — other / maintenance
+- [不正アクセスに伴う連携パスワードおよびシリアルコードへの対応について](https://umamusume.jp/news/detail/?id=3600) — other / misc
+- [不正アクセスに伴う連携パスワードおよびシリアルコードへの対応について](https://umamusume.jp/news/detail/?id=3601) — other / misc
 
 
 ## JP record
