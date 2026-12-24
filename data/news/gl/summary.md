@@ -1,15 +1,14 @@
-# Umamusume news — 2026-12-23 23:43 UTC
+# Umamusume news — 2026-12-24 23:56 UTC
 
 1 new, 0 edited.
 
 ## New
 
-- [The story event Why Your Blossom Blooms Brightest is coming soon!](https://umamusume.com/news/1246/) — event / story, announced
+- [How inquiries will be handled during the end of the year](https://umamusume.com/news/1674/) — other / misc
 
 
 ## Global repository (data/)
 
-- Added story event "Why Your Blossom Blooms Brightest" (2026-12-27)
 - Edited since labelled: post 155 "List of Known Issues": label it again (pnpm gold:review)
 - Edited since labelled: post 122 "3★ and SSR Guaranteed Head Start Scouts now available!": label it again (pnpm gold:review)
 - Unsure: post 1168 "New title missions are here!" is event/missions by the rules, other/update by the model: label it (pnpm gold:review)
