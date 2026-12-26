@@ -136,6 +136,7 @@
 {"id": 100002, "category": "other", "kind": "misc", "phase": "started", "name": null, "source": "gold", "confidence": null, "flag": null, "units": []},
 {"id": 100001, "category": "other", "kind": "sale", "phase": "started", "name": null, "source": "gold", "confidence": null, "flag": null, "units": []},
 {"id": 1674, "category": "other", "kind": "misc", "phase": null, "name": null, "source": "model", "confidence": 0.965, "flag": null, "units": []},
+{"id": 1252, "category": "banner", "kind": null, "phase": "announced", "name": null, "source": "model", "confidence": 0.999, "flag": null, "units": []},
 {"id": 1249, "category": "event", "kind": "gift", "phase": null, "name": null, "source": "model", "confidence": 0.999, "flag": null, "units": [{"role": "event", "kind": null}]},
 {"id": 1246, "category": "event", "kind": "story", "phase": "announced", "name": null, "source": "model", "confidence": 0.998, "flag": null, "units": [{"role": "event", "kind": null}]},
 {"id": 1241, "category": "event", "kind": "transfer_requests", "phase": "started", "name": null, "source": "model", "confidence": 0.997, "flag": null, "units": [{"role": "event", "kind": null}]},
