@@ -91,16 +91,17 @@ export function sections(html: string, levels = '2'): Section[] {
 
 // Dates in a period like "10:00 p.m., Oct 7–9:59 p.m., Oct 15, 2026 (UTC)",
 // "Apr 7, 2026 - 11:59 p.m., Apr 13, 2026 (UTC)" or "From 10:00 p.m., Sep 15, 2026 (UTC)".
-// A missing year comes from the next date that has one (else `fallbackYear`); a start
-// that would land after its end is in the previous year. Returns { start, end }, where
-// end is null for open-ended periods.
+// A missing year comes from the next date that has one (else `ref`: the post's year, or its time as ISO for its UTC
+// year); a start that would land after its end is in the previous year, unless `ref` is the post's time and the end's
+// year is a typo: "Dec 1–Jan 5, 2026" posted in Dec 2026 is Dec 2026–Jan 2027 (the start nearest the post wins).
+// Returns { start, end }, where end is null for open-ended periods.
 const DATE_RE =
   /(?:(\d{1,2}):(\d{2})\s*([ap])\.?m\.?,?\s*)?\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b(?:,\s*(\d{4}))?(?:,\s*(\d{1,2}):(\d{2})\s*([ap])\.?m\.?)?/gi;
 
 type ParsedDate = { month: number; day: number; year: number | null; time: [number, number] | null };
 type ResolvedDate = Omit<ParsedDate, 'year'> & { year: number };
 
-export function parsePeriod(text: string, fallbackYear: number): { start: string | null; end: string | null } {
+export function parsePeriod(text: string, ref: number | string): { start: string | null; end: string | null } {
   const dates: ParsedDate[] = [...text.matchAll(DATE_RE)].slice(0, 2).map((m): ParsedDate => {
     const [h, min, ap] = m[1] ? [m[1], m[2], m[3]] : [m[7], m[8], m[9]];
     return {
@@ -111,14 +112,20 @@ export function parsePeriod(text: string, fallbackYear: number): { start: string
     };
   });
   if (!dates.length) return { start: null, end: null };
+  const posted = typeof ref === 'string' ? Date.parse(ref) : null;
+  const fallbackYear = posted === null ? Number(ref) : new Date(posted).getUTCFullYear();
   for (let i = dates.length - 1; i >= 0; i--) dates[i].year ??= dates[i + 1]?.year ?? fallbackYear;
   // TODO(ts): the loop above has set every date's year; TS can't see that through the array's element type.
   const [start, end] = dates as [ResolvedDate, ResolvedDate?];
   const startAfterEnd = end && (start.month > end.month || (start.month === end.month && start.day > end.day));
-  if (startAfterEnd && start.year === end.year) start.year -= 1;
   // A start without a time is the start of that day, an end without one its last minute.
-  const iso = (d: ResolvedDate, [h, min]: [number, number]): string =>
-    new Date(Date.UTC(d.year, d.month, d.day, h, min)).toISOString();
+  const at = (d: ResolvedDate, [h, min]: [number, number]): number => Date.UTC(d.year, d.month, d.day, h, min);
+  const iso = (d: ResolvedDate, time: [number, number]): string => new Date(at(d, time)).toISOString();
+  if (startAfterEnd && start.year === end.year) {
+    const away = (year: number) => Math.abs(at({ ...start, year }, start.time ?? [0, 0]) - (posted ?? 0));
+    if (posted !== null && away(start.year) < away(start.year - 1)) end.year += 1;
+    else start.year -= 1;
+  }
   return {
     start: iso(start, start.time ?? [0, 0]),
     end: end ? iso(end, end.time ?? [23, 59]) : null,

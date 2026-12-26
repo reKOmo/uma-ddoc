@@ -32,4 +32,12 @@ describe('parsePeriod', () => {
   ])('%s', (text, expected) => {
     expect(parsePeriod(text, 2026)).toEqual(expected);
   });
+
+  // Post 1194 (Dec 2026) wrote its end's year as 2026; Nov 2025's post of the same text meant Dec 2025–Jan 2026.
+  it.each([
+    ['2026-12-01T22:00:00Z', { start: '2026-12-01T22:00:00.000Z', end: '2027-01-05T21:59:00.000Z' }],
+    ['2025-11-20T22:00:00Z', { start: '2025-12-01T22:00:00.000Z', end: '2026-01-05T21:59:00.000Z' }],
+  ])('a year-end wrap posted %s', (posted, expected) => {
+    expect(parsePeriod('10:00 p.m., Dec 1–9:59 p.m., Jan 5, 2026 (UTC)', posted)).toEqual(expected);
+  });
 });
