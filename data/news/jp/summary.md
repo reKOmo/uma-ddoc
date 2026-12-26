@@ -1,11 +1,12 @@
-# Umamusume news (JP) — 2026-12-24 23:43 UTC
+# Umamusume news (JP) — 2026-12-26 23:44 UTC
 
-2 new, 0 edited.
+3 new, 0 edited.
 
 ## New
 
-- [「トレーナーアビリティ」の機能追加・変更のお知らせ](https://umamusume.jp/news/detail/?id=3625) — other / update
-- [トレーニングパス更新！](https://umamusume.jp/news/detail/?id=3610) — other / update
+- [次回ガチャ更新情報や7th EVENTの最新情報など！「ぱかライブTV' #10」発表まとめ！](https://umamusume.jp/news/detail/?id=3644) — other / community
+- [「F1日本グランプリ2027」ファウンディングパートナー就任記念！Xフォロー＆RPキャンペーン開催！](https://umamusume.jp/news/detail/?id=3642) — other / community, started
+- [12月26日（土）放送「ぱかライブTV' #10」限定 プレゼントキャンペーン開催！](https://umamusume.jp/news/detail/?id=3626) — other / community, started
 
 
 ## JP record
