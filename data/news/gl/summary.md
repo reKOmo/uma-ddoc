@@ -1,12 +1,10 @@
-# Umamusume news — 2026-12-28 23:43 UTC
+# Umamusume news — 2026-12-29 23:43 UTC
 
-3 new, 0 edited.
+1 new, 0 edited.
 
 ## New
 
-- [Special event Forecasting Flowers! Victory Club in Full Bloom now available!](https://umamusume.com/news/1264/) — other / misc, started
-- [Introducing the hat-loving BoC'z! Check out their debut track in the Uma Jukebox!](https://umamusume.com/news/1266/) — other / update
-- [Umamusume: Pretty Derby BoC'z Original Caps Giveaway Event](https://umamusume.com/news/200018/) — other / community
+- [Agnes Tachyon's Sparks for Science has ended!](https://umamusume.com/news/1234/) — other / misc, ended
 
 
 ## Global repository (data/)
