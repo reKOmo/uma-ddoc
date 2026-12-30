@@ -1,10 +1,10 @@
-# Umamusume news — 2026-12-29 23:43 UTC
+# Umamusume news — 2026-12-30 23:43 UTC
 
 1 new, 0 edited.
 
 ## New
 
-- [Agnes Tachyon's Sparks for Science has ended!](https://umamusume.com/news/1234/) — other / misc, ended
+- [Issue with Career Mode](https://umamusume.com/news/100131/) — other / issue
 
 
 ## Global repository (data/)
