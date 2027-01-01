@@ -1,8 +1,8 @@
-# Umamusume news — 2026-12-30 23:43 UTC
+# Umamusume news — 2027-01-01 23:43 UTC
 
-1 new, 0 edited.
+0 new, 1 edited.
 
-## New
+## Edited
 
 - [Issue with Career Mode](https://umamusume.com/news/100131/) — other / issue
 
